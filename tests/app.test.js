@@ -51,3 +51,12 @@ test("collection progress exposes an accessible value", () => {
 test("saved dates are rendered without local timezone drift", () => {
   assert.equal(formatDate("2026-11-16"), "16 Nov 2026");
 });
+
+test("invalid save dates keep the card readable", () => {
+  for (const savedOn of [undefined, "", "2026-02-29"]) {
+    const html = bookmarkCardMarkup({ ...bookmarks[0], savedOn });
+    assert.match(html, /Save date unknown/);
+    assert.doesNotMatch(html, /<time/);
+  }
+  assert.equal(formatDate("2024-02-29"), "29 Feb 2024");
+});
