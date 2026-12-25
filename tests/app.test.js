@@ -51,3 +51,13 @@ test("collection progress exposes an accessible value", () => {
 test("saved dates are rendered without local timezone drift", () => {
   assert.equal(formatDate("2026-11-16"), "16 Nov 2026");
 });
+
+test("panels explain empty results and recover with a single link", () => {
+  const { libraryPanels } = require("../app.js");
+  assert.match(libraryPanels([]).cards, /No bookmarks/);
+  assert.match(libraryPanels([]).chart, /Collections appear/);
+  const single = libraryPanels([bookmarks[0]]);
+  assert.equal(single.count, "1 link");
+  assert.match(single.chart, /progressbar/);
+  assert.match(single.cards, /bookmark-card/);
+});

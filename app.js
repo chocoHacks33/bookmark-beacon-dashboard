@@ -149,17 +149,24 @@ function collectionMarkup(items) {
     .join("");
 }
 
+function libraryPanels(items) {
+  return {
+    count: `${items.length} ${items.length === 1 ? "link" : "links"}`,
+    cards: items.map(bookmarkCardMarkup).join("") || "<p>No bookmarks saved yet.</p>",
+    chart: collectionMarkup(items) || "<p>Collections appear when you save links.</p>",
+  };
+}
+
 function renderDashboard(items = bookmarks) {
   const summary = summarizeBookmarks(items);
   document.querySelector("#bookmark-count").textContent = summary.total;
   document.querySelector("#unread-count").textContent = summary.unread;
   document.querySelector("#collection-count").textContent = summary.collections;
   document.querySelector("#favorite-count").textContent = summary.favorites;
-  document.querySelector("#library-count").textContent = `${summary.total} links`;
-  document.querySelector("#bookmark-list").innerHTML = items
-    .map(bookmarkCardMarkup)
-    .join("");
-  document.querySelector("#collection-list").innerHTML = collectionMarkup(items);
+  const panels = libraryPanels(items);
+  document.querySelector("#library-count").textContent = panels.count;
+  document.querySelector("#bookmark-list").innerHTML = panels.cards;
+  document.querySelector("#collection-list").innerHTML = panels.chart;
 }
 
 if (typeof document !== "undefined") {
@@ -169,6 +176,7 @@ if (typeof document !== "undefined") {
 if (typeof module !== "undefined") {
   module.exports = {
     bookmarkCardMarkup,
+    libraryPanels,
     bookmarks,
     collectionMarkup,
     formatDate,
