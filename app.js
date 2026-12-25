@@ -68,12 +68,16 @@ const bookmarks = [
 ];
 
 function formatDate(dateString) {
+  const date = new Date(`${dateString}T00:00:00Z`);
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== dateString) {
+    return "Save date unknown";
+  }
   return new Intl.DateTimeFormat("en-SG", {
     day: "numeric",
     month: "short",
     year: "numeric",
     timeZone: "UTC",
-  }).format(new Date(`${dateString}T00:00:00Z`));
+  }).format(date);
 }
 
 function summarizeBookmarks(items) {
@@ -96,6 +100,7 @@ function summarizeCollections(items) {
 }
 
 function bookmarkCardMarkup(bookmark) {
+  const saved = formatDate(bookmark.savedOn);
   const status = bookmark.read ? "Read" : "Unread";
   const favorite = bookmark.favorite
     ? '<span class="favorite" aria-label="Favorite bookmark">★</span>'
@@ -116,7 +121,9 @@ function bookmarkCardMarkup(bookmark) {
       </div>
       <div class="bookmark-card__aside">
         ${favorite}
-        <time datetime="${bookmark.savedOn}">${formatDate(bookmark.savedOn)}</time>
+        ${saved === "Save date unknown"
+          ? saved
+          : `<time datetime="${bookmark.savedOn}">${saved}</time>`}
       </div>
     </article>
   `;
