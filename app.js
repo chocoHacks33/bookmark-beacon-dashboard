@@ -124,6 +124,10 @@ function bookmarkCardMarkup(bookmark) {
 
 function collectionMarkup(items) {
   const total = items.length;
+  const unread = new Map();
+  for (const { collection, read } of items) {
+    if (!read) unread.set(collection, (unread.get(collection) ?? 0) + 1);
+  }
   return summarizeCollections(items)
     .map(({ name, count }) => {
       const percentage = total ? Math.round((count / total) * 100) : 0;
@@ -131,7 +135,7 @@ function collectionMarkup(items) {
         <div class="collection-row">
           <div>
             <strong>${name}</strong>
-            <span>${count} ${count === 1 ? "link" : "links"}</span>
+            <span>${count} ${count === 1 ? "link" : "links"} · ${unread.get(name) ?? 0} unread</span>
           </div>
           <div
             class="collection-track"
