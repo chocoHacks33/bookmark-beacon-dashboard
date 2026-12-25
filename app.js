@@ -85,12 +85,12 @@ function summarizeBookmarks(items) {
   };
 }
 function summarizeCollections(items) {
-  const counts = items.reduce((summary, bookmark) => {
-    summary[bookmark.collection] = (summary[bookmark.collection] || 0) + 1;
-    return summary;
-  }, {});
+  const counts = new Map();
+  for (const { collection } of items) {
+    counts.set(collection, (counts.get(collection) ?? 0) + 1);
+  }
 
-  return Object.entries(counts)
+  return Array.from(counts)
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }

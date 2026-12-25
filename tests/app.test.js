@@ -51,3 +51,12 @@ test("collection progress exposes an accessible value", () => {
 test("saved dates are rendered without local timezone drift", () => {
   assert.equal(formatDate("2026-11-16"), "16 Nov 2026");
 });
+
+test("special collection names retain numeric counts and chart widths", () => {
+  const items = ["__proto__", "constructor", "__proto__"].map((collection) => ({ collection }));
+  assert.deepEqual(summarizeCollections(items), [
+    { name: "__proto__", count: 2 },
+    { name: "constructor", count: 1 },
+  ]);
+  assert.match(collectionMarkup(items), /width: 67%/);
+});
