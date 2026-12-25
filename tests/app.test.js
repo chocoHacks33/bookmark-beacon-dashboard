@@ -51,3 +51,10 @@ test("collection progress exposes an accessible value", () => {
 test("saved dates are rendered without local timezone drift", () => {
   assert.equal(formatDate("2026-11-16"), "16 Nov 2026");
 });
+
+test("tag rendering tolerates missing and repeated labels", () => {
+  const card = (tags) => bookmarkCardMarkup({ ...bookmarks[0], tags });
+  assert.match(card(undefined), /Untagged/);
+  assert.match(card([null, " "]), /Untagged/);
+  assert.deepEqual(card([" JS ", "js", "CSS"]).match(/#\w+/g), ["#JS", "#CSS"]);
+});

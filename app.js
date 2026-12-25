@@ -95,6 +95,18 @@ function summarizeCollections(items) {
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
+function tagMarkup(tags) {
+  const labels = new Map();
+  for (const value of Array.isArray(tags) ? tags : []) {
+    if (typeof value !== "string") continue;
+    const label = value.trim();
+    const key = label.toLowerCase();
+    if (label && !labels.has(key)) labels.set(key, label);
+  }
+  return Array.from(labels.values(), (label) => `<span>#${label}</span>`).join("")
+    || "<span>Untagged</span>";
+}
+
 function bookmarkCardMarkup(bookmark) {
   const status = bookmark.read ? "Read" : "Unread";
   const favorite = bookmark.favorite
@@ -111,7 +123,7 @@ function bookmarkCardMarkup(bookmark) {
         <h3><a href="${bookmark.url}">${bookmark.title}</a></h3>
         <p class="domain">${bookmark.domain}</p>
         <div class="tag-list" aria-label="Tags">
-          ${bookmark.tags.map((tag) => `<span>#${tag}</span>`).join("")}
+          ${tagMarkup(bookmark.tags)}
         </div>
       </div>
       <div class="bookmark-card__aside">
