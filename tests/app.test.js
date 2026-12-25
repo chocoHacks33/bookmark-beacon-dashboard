@@ -51,3 +51,14 @@ test("collection progress exposes an accessible value", () => {
 test("saved dates are rendered without local timezone drift", () => {
   assert.equal(formatDate("2026-11-16"), "16 Nov 2026");
 });
+
+test("collection rows distinguish finished and mixed groups", () => {
+  const html = collectionMarkup([
+    { collection: "Docs", read: true },
+    { collection: "Docs", read: false },
+    { collection: "News", read: true },
+  ]);
+  assert.match(html, /2 links · 1 unread/);
+  assert.match(html, /1 link · 0 unread/);
+  assert.match(html, /Docs: 2 of 3 links/);
+});
